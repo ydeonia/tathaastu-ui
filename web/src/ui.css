@@ -1,0 +1,103 @@
+/* Tathaastu UI for the web. Plain classes: they work in any framework, and in none. Load tokens.css first. */
+.tu-btn, .tu-ibtn, .tu-card, .tu-page, .tu-tab, .tu-chip, .tu-ctl { box-sizing: border-box; font-family: inherit; -webkit-tap-highlight-color: transparent; }
+
+/* ---------- buttons: as wide as their words, 12-14 px corners, a springy press ---------- */
+.tu-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 64px; min-height: var(--tu-btn-m); padding: 0 20px; border: 0; border-radius: var(--tu-r-button);
+  font-size: var(--tu-btn-font-m); font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; background: var(--tu-primary); color: var(--tu-on-primary);
+  transition: transform 260ms var(--tu-springy), background-color var(--tu-fast) ease-out, filter var(--tu-fast) ease-out; }
+.tu-btn svg, .tu-ibtn svg, .tu-tab svg { flex: none; }
+.tu-btn[data-size='s'] { min-height: var(--tu-btn-s); padding: 0 14px; font-size: var(--tu-btn-font-s); border-radius: var(--tu-r-button-small); }
+.tu-btn[data-size='s']::before { content: ''; position: absolute; inset: -4px 0; } /* the finger still gets 44 px */
+.tu-btn[data-size='l'] { min-height: var(--tu-btn-l); padding: 0 26px; font-size: var(--tu-btn-font-l); }
+.tu-btn[data-variant='secondary'] { background: var(--tu-tonal); color: var(--tu-on-tonal); }
+.tu-btn[data-variant='outline'] { background: transparent; color: var(--tu-link); box-shadow: inset 0 0 0 1.5px var(--tu-link); }
+.tu-btn[data-variant='text'] { background: transparent; color: var(--tu-link); padding: 0 12px; }
+.tu-btn[data-variant='danger'] { background: var(--tu-danger); color: var(--tu-on-danger); }
+.tu-btn[data-variant='photo'] { background: rgba(0, 0, 0, 0.55); color: #fff; box-shadow: inset 0 0 0 1.5px #fff; } /* on a photo or video: readable over any frame */
+@media (hover: hover) { .tu-btn:not(:disabled):hover { filter: brightness(0.96); } }
+.tu-btn:active, .tu-ibtn:active { transform: scale(var(--tu-press-scale)); transition-duration: 80ms; }
+.tu-btn:disabled { background: var(--tu-disabled-bg); color: var(--tu-disabled-text); box-shadow: none; cursor: default; transform: none; }
+.tu-btn[data-variant='text']:disabled { background: transparent; }
+.tu-btn[aria-busy='true']:disabled { background: var(--tu-tonal); color: var(--tu-on-tonal); }
+:is(.tu-btn, .tu-ibtn, .tu-link, .tu-tab, .tu-chip, .tu-ctl):focus-visible { outline: 2px solid var(--tu-link); outline-offset: 2px; }
+.tu-spin { width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: tu-spin 0.8s linear infinite; }
+@keyframes tu-spin { to { transform: rotate(360deg); } }
+
+.tu-ibtn { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: transparent; color: var(--tu-text); transition: transform 260ms var(--tu-springy), background-color var(--tu-fast); }
+.tu-ibtn[data-variant='secondary'] { background: var(--tu-tonal); color: var(--tu-on-tonal); }
+.tu-ibtn[data-variant='primary'] { background: var(--tu-primary); color: var(--tu-on-primary); }
+.tu-ibtn:disabled { color: var(--tu-disabled-text); cursor: default; transform: none; }
+
+/* Several actions in one row: equal, and never stretched. On a phone the first keeps its own line, the rest put the icon on top. */
+.tu-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tu-actions > * { flex: 1 1 0; min-width: 0; }
+.tu-actions > .tu-follow > .tu-btn { width: 100%; }
+@media (min-width: 640px) { .tu-actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, var(--tu-btn-max)); justify-content: start; gap: 12px; } }
+@media (max-width: 639.98px) { .tu-actions > :first-child { flex-basis: 100%; }
+  .tu-actions > .tu-btn:not(:first-child) { flex-direction: column; gap: 4px; padding: 8px 4px; font-size: 13px; } }
+
+/* ---------- Follow: springs, ripples and bursts when a press switches it on ---------- */
+.tu-follow { position: relative; display: inline-flex; border-radius: var(--tu-r-button); color: var(--tu-primary); }
+.tu-follow[data-on='true'] .tu-btn { background: var(--tu-tonal); color: var(--tu-on-tonal); }
+.tu-follow[data-pop='true'] .tu-btn { transition: none; animation: tu-pop var(--tu-pop) var(--tu-springy), tu-flash var(--tu-burst) ease-out; }
+.tu-follow[data-pop='true'] .tu-btn svg { animation: tu-tick var(--tu-pop) var(--tu-springy) both; }
+.tu-burst { position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; }
+.tu-burst::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 2px currentColor; opacity: 0; animation: tu-ripple 550ms cubic-bezier(0.2, 0, 0, 1); }
+.tu-burst i { position: absolute; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: currentColor; opacity: 0; animation: tu-dot var(--tu-burst) cubic-bezier(0.2, 0, 0, 1) both; }
+.tu-burst i:nth-child(even) { width: 5px; height: 5px; margin: -2.5px; }
+@keyframes tu-pop { 0% { transform: scale(var(--tu-press-scale)); } 45% { transform: scale(var(--tu-pop-scale)); } 100% { transform: scale(1); } }
+@keyframes tu-flash { 0%, 50% { background: var(--tu-primary); color: var(--tu-on-primary); } 100% { background: var(--tu-tonal); color: var(--tu-on-tonal); } }
+@keyframes tu-tick { 0% { transform: scale(0) rotate(-35deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes tu-ripple { 0% { opacity: 0.8; inset: 0; } 100% { opacity: 0; inset: -14px; } }
+@keyframes tu-dot { 0% { opacity: 0; transform: scale(0.4); } 10%, 60% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.5); } }
+
+/* ---------- glass: translucent cards over a soft glow ----------
+   No backdrop-filter: the glow behind a card is already smooth, a filter per card makes long lists heavy, and a filtered card
+   traps any fixed pop-up opened from inside it. */
+.tu-page { border-radius: var(--tu-r-page); color: var(--tu-text); background:
+  radial-gradient(760px 560px at 92% 22%, color-mix(in srgb, var(--tu-primary) var(--tu-glow-a), transparent), transparent 72%),
+  radial-gradient(820px 620px at 4% 70%, color-mix(in srgb, var(--tu-primary) var(--tu-glow-b), transparent), transparent 72%), var(--tu-page); }
+.tu-card { border-radius: var(--tu-r-card); border: 1px solid var(--tu-glass-edge); background: var(--tu-glass-card); color: var(--tu-text); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 32px -8px rgba(15, 23, 42, 0.12); }
+.dark .tu-card { box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45); }
+.tu-muted { color: var(--tu-muted); }
+/* A card that is one link: tile, words, arrow. */
+.tu-link { display: flex; align-items: center; gap: 12px; padding: 12px; text-decoration: none; transition: transform 200ms var(--tu-springy), background-color var(--tu-fast) ease-out; }
+@media (hover: hover) { .tu-link:hover { background: color-mix(in srgb, var(--tu-primary) 7%, var(--tu-glass-card)); } }
+.tu-link:active { transform: scale(0.985); }
+.tu-link > span { flex: 1; min-width: 0; font-weight: 700; font-size: 15px; }
+.tu-link small { display: block; margin-top: 2px; font-weight: 400; font-size: 13px; color: var(--tu-muted); }
+.tu-tile { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: var(--tu-r-tile); background: var(--tu-tonal); color: var(--tu-on-tonal); }
+.tu-stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
+.tu-stat { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 16px; border-radius: var(--tu-r-cell); background: var(--tu-glass-cell); border: 1px solid var(--tu-glass-hair); }
+.tu-stat b { display: block; font-size: 15px; }
+.tu-stat small { display: block; font-size: 12px; color: var(--tu-muted); }
+@media (max-width: 639.98px) { .tu-stats { gap: 8px; } .tu-stat { padding: 10px; gap: 8px; } }
+
+/* ---------- tabs and chips ---------- */
+.tu-tabs { display: flex; gap: 4px; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+.tu-tab { display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: transparent; color: var(--tu-muted); font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color var(--tu-base), color var(--tu-base); }
+.tu-tab[aria-selected='true'] { background: var(--tu-primary); color: var(--tu-on-primary); font-weight: 600; }
+.tu-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid var(--tu-glass-hair); border-radius: 12px; background: var(--tu-glass-cell); color: var(--tu-text); font-size: 14px; font-weight: 500; cursor: pointer; transition: transform 200ms var(--tu-springy), background-color var(--tu-fast); }
+.tu-chip[aria-pressed='true'] { background: var(--tu-tonal); color: var(--tu-on-tonal); border-color: transparent; font-weight: 600; }
+.tu-chip:active { transform: scale(var(--tu-press-scale)); }
+
+/* ---------- switch and checkbox ---------- */
+.tu-ctl { display: inline-grid; place-items: center; min-width: 52px; min-height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; cursor: pointer; }
+.tu-ctl:disabled { cursor: default; opacity: 0.45; }
+.tu-switch { position: relative; width: 51px; height: 31px; border-radius: 16px; background: var(--tu-off-track); box-shadow: inset 0 0 0 1.5px var(--tu-off-edge); transition: background-color var(--tu-base); }
+.tu-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 14px; background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28), 0 0 1px rgba(0, 0, 0, 0.25); transition: left var(--tu-spring) var(--tu-springy), width var(--tu-press) ease; }
+.tu-ctl:active .tu-switch::after { width: 33px; }
+.tu-ctl[aria-checked='true'] .tu-switch { background: var(--tu-primary); box-shadow: none; }
+.tu-ctl[aria-checked='true'] .tu-switch::after { left: 22px; }
+.tu-ctl[aria-checked='true']:active .tu-switch::after { left: 16px; }
+.tu-check { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; box-shadow: inset 0 0 0 2px var(--tu-off-edge); color: transparent; transition: background-color var(--tu-fast); }
+.tu-ctl[aria-checked='true'] .tu-check { background: var(--tu-primary); box-shadow: none; color: var(--tu-on-primary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tu-btn, .tu-ibtn, .tu-link, .tu-tab, .tu-chip, .tu-switch, .tu-switch::after, .tu-check { transition: none; }
+  .tu-btn:active, .tu-ibtn:active, .tu-link:active, .tu-chip:active { transform: none; }
+  .tu-follow[data-pop='true'] .tu-btn, .tu-follow[data-pop='true'] .tu-btn svg { animation: none; }
+  .tu-burst { display: none; }
+  .tu-spin { animation-duration: 2.4s; }
+}
+@media (prefers-reduced-transparency: reduce) { .tu-card { background: var(--tu-surface); } }

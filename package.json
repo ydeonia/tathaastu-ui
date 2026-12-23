@@ -1,0 +1,32 @@
+{
+  "name": "tathaastu-ui",
+  "version": "0.1.0",
+  "description": "Glass cards and springy buttons from the Tathaastu website and app, for React, plain CSS and Flutter.",
+  "license": "MIT",
+  "repository": "github:ydeonia/tathaastu-ui",
+  "homepage": "https://tathaastuapp.com",
+  "private": true,
+  "type": "module",
+  "files": ["dist"],
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./palette": { "types": "./dist/palette.d.ts", "default": "./dist/palette.js" },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "build": "node scripts/build-tokens.mjs --check && tsc -p tsconfig.json && node scripts/build-showcase.mjs",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test web/test/"
+  },
+  "peerDependencies": { "react": ">=18" },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.25.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}

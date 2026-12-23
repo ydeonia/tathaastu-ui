@@ -1,0 +1,30 @@
+body { margin: 0; background: #fbfafa; font: 400 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.dark body { background: #121521; }
+.sc-page { min-height: 100vh; border-radius: 0; box-sizing: border-box; padding: 40px 16px 72px; }
+.sc-in { max-width: 1040px; margin: 0 auto; }
+.sc-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 40px; }
+.sc-top h1 { margin: 0; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.sc-top p { margin: 8px 0 0; max-width: 56ch; color: var(--tu-muted); }
+.sc-set { display: flex; align-items: center; gap: 4px; padding: 4px 8px 4px 12px; font-size: 14px; }
+.sc-dot { width: 40px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; border-radius: 12px; }
+.sc-dot i { width: 22px; height: 22px; border-radius: 50%; background: var(--c); }
+.sc-dot[aria-checked='true'] i { box-shadow: 0 0 0 2px var(--tu-page), 0 0 0 4px var(--tu-text); }
+.sc-dot:focus-visible { outline: 2px solid var(--tu-link); }
+.sc-sec { margin-top: 44px; }
+.sc-sec > h2 { margin: 0 0 4px; font-size: 20px; letter-spacing: -0.01em; }
+.sc-sec > p { margin: 0 0 16px; color: var(--tu-muted); max-width: 68ch; }
+.sc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.sc-pad { padding: 20px; }
+.sc-pad + .sc-pad, .sc-gap { margin-top: 12px; }
+.sc-two { display: grid; gap: 16px; }
+@media (min-width: 860px) { .sc-two { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; } }
+.sc-stack { display: grid; gap: 12px; }
+.sc-photo { display: flex; align-items: flex-end; min-height: 132px; padding: 16px; border-radius: 16px; background: linear-gradient(160deg, #fff6e0 0%, #ffd9a0 38%, #c2673a 70%, #3a2038 100%); }
+.sc-code { margin: 0; padding: 16px 20px; overflow-x: auto; font: 13px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; }
+.sc-label { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+.sc-label + .sc-label { border-top: 1px solid var(--tu-glass-hair); }
+.sc-swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.sc-sw { border-radius: 14px; padding: 14px; min-height: 64px; font-weight: 600; font-size: 14px; }
+.sc-sw small { display: block; font-weight: 400; font-size: 12.5px; }
+.sc-page h3 { margin: 0 0 4px; font-size: 18px; }
+.sc-page h3 + p { margin: 0 0 16px; color: var(--tu-muted); }
