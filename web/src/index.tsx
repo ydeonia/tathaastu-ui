@@ -118,7 +118,8 @@ export function Tabs<K extends string>({ label, items, value, onChange, classNam
   return (
     <div ref={strip} className={cx('tu-card tu-tabs', className)} role="tablist" aria-label={label} onKeyDown={move}>
       {items.map((i) => (
-        <button key={i.key} type="button" role="tab" className="tu-tab" aria-selected={i.key === value} tabIndex={i.key === value ? 0 : -1} onClick={() => onChange(i.key)}>{i.icon}{i.label}</button>
+        <button key={i.key} type="button" role="tab" className="tu-tab" aria-selected={i.key === value} tabIndex={i.key === value ? 0 : -1}
+          onClick={(e) => { onChange(i.key); e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' }); /* a tab cut off at the edge comes into view */ }}>{i.icon}{i.label}</button>
       ))}
     </div>
   );

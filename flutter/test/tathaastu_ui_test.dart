@@ -129,6 +129,11 @@ void main() {
     }
   });
 
+  testWidgets('Following can be an outline, next to tinted buttons', (t) async {
+    await t.pumpWidget(app(TuFollowButton(on: true, onVariant: TuButtonVariant.outline, onToggle: () {})));
+    expect(t.widget<TuButton>(find.byType(TuButton)).variant, TuButtonVariant.outline);
+  });
+
   testWidgets('a busy Follow ignores presses', (t) async {
     var presses = 0;
     await t.pumpWidget(app(TuFollowButton(on: true, busy: true, onToggle: () => presses++)));

@@ -76,7 +76,7 @@
 @media (max-width: 639.98px) { .tu-stats { gap: 8px; } .tu-stat { padding: 10px; gap: 8px; } }
 
 /* ---------- tabs and chips ---------- */
-.tu-tabs { display: flex; gap: 4px; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+.tu-tabs { display: flex; gap: 4px; padding: 6px; scroll-padding: 0 6px; overflow-x: auto; scrollbar-width: none; }
 .tu-tabs::-webkit-scrollbar { display: none; }
 .tu-tab { display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: transparent; color: var(--tu-muted); font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color var(--tu-base), color var(--tu-base); }
 .tu-tab[aria-selected='true'] { background: var(--tu-primary); color: var(--tu-on-primary); font-weight: 600; }

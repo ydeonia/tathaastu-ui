@@ -131,6 +131,7 @@ class TuFollowButton extends StatefulWidget {
     this.onLabel = 'Following',
     this.icon = Icons.add_rounded,
     this.variant = TuButtonVariant.primary,
+    this.onVariant = TuButtonVariant.secondary,
     this.size = TuSize.m,
     this.busy = false,
   });
@@ -143,6 +144,9 @@ class TuFollowButton extends StatefulWidget {
   /// The icon and the look while off.
   final IconData? icon;
   final TuButtonVariant variant;
+
+  /// The look while on, once the party is over.
+  final TuButtonVariant onVariant;
   final TuSize size;
 
   /// Still saving the last press: ignores new ones and looks the same, so the burst is not cut short.
@@ -201,7 +205,7 @@ class _TuFollowButtonState extends State<TuFollowButton> with SingleTickerProvid
               label: widget.on ? widget.onLabel : widget.offLabel,
               icon: widget.on ? Icons.check_rounded : widget.icon,
               // Filled for the first half of the party, then it settles into the tint.
-              variant: widget.on ? (running && _party.value < 0.5 ? TuButtonVariant.primary : TuButtonVariant.secondary) : widget.variant,
+              variant: widget.on ? (running && _party.value < 0.5 ? TuButtonVariant.primary : widget.onVariant) : widget.variant,
               size: widget.size,
               selected: widget.on,
               onPressed: _press,

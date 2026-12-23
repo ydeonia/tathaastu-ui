@@ -1,6 +1,6 @@
 {
   "name": "tathaastu-ui",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Glass cards and springy buttons from the Tathaastu website and app, for React, plain CSS and Flutter.",
   "license": "MIT",
   "repository": "github:ydeonia/tathaastu-ui",
