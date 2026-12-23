@@ -101,10 +101,10 @@ export function Stats({ items }: { items: { icon?: ReactNode; value: string; lab
   return <div className="tu-stats">{items.map((s) => <div key={s.label} className="tu-stat">{s.icon}<span><b>{s.value}</b><small>{s.label}</small></span></div>)}</div>;
 }
 
-export interface TabsProps<K extends string> { label: string; items: { key: K; label: string; icon?: ReactNode }[]; value: K; onChange: (key: K) => void }
+export interface TabsProps<K extends string> { label: string; items: { key: K; label: string; icon?: ReactNode }[]; value: K; onChange: (key: K) => void; className?: string }
 
 /** Tabs in a glass strip. The arrow keys, Home and End move between them. */
-export function Tabs<K extends string>({ label, items, value, onChange }: TabsProps<K>) {
+export function Tabs<K extends string>({ label, items, value, onChange, className }: TabsProps<K>) {
   const strip = useRef<HTMLDivElement>(null);
   const move = (e: KeyboardEvent) => {
     const now = items.findIndex((i) => i.key === value);
@@ -116,7 +116,7 @@ export function Tabs<K extends string>({ label, items, value, onChange }: TabsPr
     (strip.current?.children[at] as HTMLElement | undefined)?.focus();
   };
   return (
-    <div ref={strip} className="tu-card tu-tabs" role="tablist" aria-label={label} onKeyDown={move}>
+    <div ref={strip} className={cx('tu-card tu-tabs', className)} role="tablist" aria-label={label} onKeyDown={move}>
       {items.map((i) => (
         <button key={i.key} type="button" role="tab" className="tu-tab" aria-selected={i.key === value} tabIndex={i.key === value ? 0 : -1} onClick={() => onChange(i.key)}>{i.icon}{i.label}</button>
       ))}

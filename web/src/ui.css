@@ -77,6 +77,7 @@
 
 /* ---------- tabs and chips ---------- */
 .tu-tabs { display: flex; gap: 4px; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+.tu-tabs::-webkit-scrollbar { display: none; }
 .tu-tab { display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: transparent; color: var(--tu-muted); font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color var(--tu-base), color var(--tu-base); }
 .tu-tab[aria-selected='true'] { background: var(--tu-primary); color: var(--tu-on-primary); font-weight: 600; }
 .tu-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid var(--tu-glass-hair); border-radius: 12px; background: var(--tu-glass-cell); color: var(--tu-text); font-size: 14px; font-weight: 500; cursor: pointer; transition: transform 200ms var(--tu-springy), background-color var(--tu-fast); }

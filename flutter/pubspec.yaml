@@ -1,6 +1,6 @@
 name: tathaastu_ui
 description: Glass cards and springy buttons from the Tathaastu website and app.
-version: 0.2.1
+version: 0.2.2
 publish_to: none
 
 environment:
