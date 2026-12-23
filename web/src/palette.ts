@@ -7,6 +7,8 @@ export const AA = 4.5;
 
 type Rgb = [number, number, number];
 export type Theme = 'light' | 'dark';
+/** The text on filled buttons: 'auto' takes whichever reads better on the accent, 'white' deepens the accent until white reads. */
+export type Ink = 'auto' | 'white';
 export interface Palette { primary: string; onPrimary: string; tonal: string; onTonal: string; link: string }
 
 /** '#rgb' or '#rrggbb' as numbers 0 to 255; null for anything else. */
@@ -45,21 +47,21 @@ export function readable(colour: string, on: string, target = AA): string {
 }
 
 /** The five button colours for an accent; null when it is not a hex colour. */
-export function palette(accent: string, theme: Theme): Palette | null {
+export function palette(accent: string, theme: Theme, ink: Ink = 'auto'): Palette | null {
   const rgb = parseHex(accent);
   if (!rgb) return null;
   const base = toHex(rgb);
-  const onPrimary = contrast(base, DARK_INK) >= contrast(base, '#ffffff') ? DARK_INK : '#ffffff';
+  const onPrimary = ink === 'auto' && contrast(base, DARK_INK) >= contrast(base, '#ffffff') ? DARK_INK : '#ffffff';
   const tonal = toHex(mix(rgb, TINT[theme], parseHex(SURFACE[theme])!));
   const onTonal = readable(base, tonal);
   return { primary: readable(base, onPrimary), onPrimary, tonal, onTonal, link: readable(onTonal, SURFACE[theme]) }; // a link sits on plain and on tinted cards
 }
 
 /** CSS variables that recolour everything inside the element they are set on. Empty for something that is not a hex colour. */
-export function accentVars(accent: string): Record<string, string> {
+export function accentVars(accent: string, ink: Ink = 'auto'): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [theme, prefix] of [['light', '--tu-acc-'], ['dark', '--tu-acc-d-']] as const) {
-    for (const [k, v] of Object.entries(palette(accent, theme) ?? {})) out[prefix + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())] = v;
+    for (const [k, v] of Object.entries(palette(accent, theme, ink) ?? {})) out[prefix + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())] = v;
   }
   return out;
 }

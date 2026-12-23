@@ -32,6 +32,8 @@
 .tu-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .tu-actions > * { flex: 1 1 0; min-width: 0; }
 .tu-actions > .tu-follow > .tu-btn { width: 100%; }
+.tu-actions .tu-btn { padding: 0 12px; }
+.tu-actions .tu-btn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (min-width: 640px) { .tu-actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, var(--tu-btn-max)); justify-content: start; gap: 12px; } }
 @media (max-width: 639.98px) { .tu-actions > :first-child { flex-basis: 100%; }
   .tu-actions > .tu-btn:not(:first-child) { flex-direction: column; gap: 4px; padding: 8px 4px; font-size: 13px; } }

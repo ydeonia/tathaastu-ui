@@ -58,6 +58,21 @@ test('Follow says its state, and does not celebrate one that loads already on', 
   assert.match(html(h(FollowButton, { on: false, onToggle: noop, labels: { off: 'Save', on: 'Saved' } })), /aria-pressed="false".*>Save</);
 });
 
+test('white ink deepens the accent until white reads on it', () => {
+  for (const theme of ['light', 'dark']) for (const accent of ['#ff6b35', '#facc15', '#3b82f6']) {
+    const p = palette(accent, theme, 'white');
+    assert.equal(p.onPrimary, '#ffffff');
+    assert.ok(contrast(p.primary, '#ffffff') >= 4.5, `${accent} ${theme} ${p.primary}`);
+  }
+});
+
+test('Follow passes extra settings to its button, and looks the same while busy', () => {
+  const out = html(h(FollowButton, { on: true, onToggle: noop, busy: true, 'data-testid': 'follow-temple' }));
+  assert.match(out, /<button[^>]*data-testid="follow-temple"/);
+  assert.match(out, /aria-busy="true"/);
+  assert.doesNotMatch(out, /disabled/);
+});
+
 test('a loading button cannot be pressed twice', () => assert.match(html(h(Button, { loading: true }, 'Save')), /disabled="".*aria-busy="true".*tu-spin/));
 
 test('controls have names and roles', () => {

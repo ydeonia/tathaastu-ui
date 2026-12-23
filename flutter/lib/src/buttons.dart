@@ -132,6 +132,7 @@ class TuFollowButton extends StatefulWidget {
     this.icon = Icons.add_rounded,
     this.variant = TuButtonVariant.primary,
     this.size = TuSize.m,
+    this.busy = false,
   });
 
   final bool on;
@@ -144,6 +145,9 @@ class TuFollowButton extends StatefulWidget {
   final TuButtonVariant variant;
   final TuSize size;
 
+  /// Still saving the last press: ignores new ones and looks the same, so the burst is not cut short.
+  final bool busy;
+
   @override
   State<TuFollowButton> createState() => _TuFollowButtonState();
 }
@@ -153,6 +157,7 @@ class _TuFollowButtonState extends State<TuFollowButton> with SingleTickerProvid
   bool _pressed = false;
 
   void _press() {
+    if (widget.busy) return;
     HapticFeedback.lightImpact();
     _pressed = !widget.on;
     widget.onToggle();

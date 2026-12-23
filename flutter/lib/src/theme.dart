@@ -23,11 +23,13 @@ abstract final class TuContrast {
   }
 }
 
-/// Recolours everything below it. [accent] may be any colour: readable text is worked out for it.
+/// Recolours everything below it. [accent] may be any colour: readable text is worked out for it. [ink] fixes the text on filled
+/// buttons; the accent is then deepened or lightened until that text reads.
 class TuTheme extends InheritedWidget {
-  const TuTheme({super.key, required this.accent, required super.child});
+  const TuTheme({super.key, required this.accent, this.ink, required super.child});
 
   final Color accent;
+  final Color? ink;
 
   static const Color _darkInk = Color(0xFF1A1A1A);
 
@@ -35,13 +37,13 @@ class TuTheme extends InheritedWidget {
   static TuColors of(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final base = dark ? TuColors.dark : TuColors.light;
-    final accent = context.dependOnInheritedWidgetOfExactType<TuTheme>()?.accent;
-    return accent == null ? base : forAccent(accent, dark: dark);
+    final theme = context.dependOnInheritedWidgetOfExactType<TuTheme>();
+    return theme == null ? base : forAccent(theme.accent, dark: dark, ink: theme.ink);
   }
 
-  static TuColors forAccent(Color accent, {required bool dark}) {
+  static TuColors forAccent(Color accent, {required bool dark, Color? ink}) {
     final base = dark ? TuColors.dark : TuColors.light;
-    final ink = TuContrast.of(accent, _darkInk) >= TuContrast.of(accent, Colors.white) ? _darkInk : Colors.white;
+    ink ??= TuContrast.of(accent, _darkInk) >= TuContrast.of(accent, Colors.white) ? _darkInk : Colors.white;
     final tonal = Color.lerp(base.surface, accent, dark ? 0.24 : 0.14)!;
     final onTonal = TuContrast.readable(accent, tonal);
     return base.withAccentColors(
@@ -54,5 +56,5 @@ class TuTheme extends InheritedWidget {
   }
 
   @override
-  bool updateShouldNotify(TuTheme oldWidget) => oldWidget.accent != accent;
+  bool updateShouldNotify(TuTheme oldWidget) => oldWidget.accent != accent || oldWidget.ink != ink;
 }

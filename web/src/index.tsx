@@ -1,9 +1,9 @@
 import { forwardRef, useRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type CSSProperties, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
 import { Burst, usePressBurst } from './burst.js';
-import { accentVars } from './palette.js';
+import { accentVars, type Ink } from './palette.js';
 
 export { Burst, usePressBurst } from './burst.js';
-export { accentVars, contrast, palette, readable, type Palette, type Theme } from './palette.js';
+export { accentVars, contrast, palette, readable, type Ink, type Palette, type Theme } from './palette.js';
 export { tokens } from './tokens.js';
 
 type ButtonAttrs = ButtonHTMLAttributes<HTMLButtonElement>;
@@ -46,7 +46,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
   return <button ref={ref} type={type} className={cx('tu-ibtn', className)} data-variant={variant} aria-label={label} title={label} {...rest}>{icon}</button>;
 });
 
-export interface FollowButtonProps {
+export interface FollowButtonProps extends Omit<ButtonAttrs, 'children' | 'onClick' | 'onToggle'> {
   on: boolean;
   onToggle: () => void;
   /** The words, so they can be translated or say Save, Join or Remind me. */
@@ -56,15 +56,16 @@ export interface FollowButtonProps {
   /** The look while off. */
   variant?: ButtonProps['variant'];
   size?: ButtonProps['size'];
-  className?: string;
+  /** Still saving the last press: ignores new ones and looks the same, so the burst is not cut short. */
+  busy?: boolean;
 }
 
 /** A button that stays on: it sinks under the finger, then springs back with a tick, a ripple and a burst. Switching off is quiet. */
-export function FollowButton({ on, onToggle, labels = { off: 'Follow', on: 'Following' }, icon, variant = 'primary', size, className }: FollowButtonProps) {
+export function FollowButton({ on, onToggle, labels = { off: 'Follow', on: 'Following' }, icon, variant = 'primary', size, busy = false, className, ...rest }: FollowButtonProps) {
   const { pop, pressed } = usePressBurst(on);
   return (
     <span className={cx('tu-follow', className)} data-on={on} data-pop={pop}>
-      <Button variant={on ? 'secondary' : variant} size={size} icon={on ? <Tick /> : icon} aria-pressed={on} onClick={() => { pressed(); onToggle(); }}>{on ? labels.on : labels.off}</Button>
+      <Button {...rest} variant={on ? 'secondary' : variant} size={size} icon={on ? <Tick /> : icon} aria-pressed={on} aria-busy={busy || undefined} onClick={() => { if (busy) return; pressed(); onToggle(); }}>{on ? labels.on : labels.off}</Button>
       {pop && <Burst />}
     </span>
   );
@@ -75,9 +76,9 @@ export function ActionRow({ className, ...rest }: HTMLAttributes<HTMLDivElement>
   return <div className={cx('tu-actions', className)} {...rest} />;
 }
 
-/** The soft glow the glass sits on. `accent` recolours everything inside, with readable text worked out for you. */
-export function GlassPage({ accent, className, style, ...rest }: HTMLAttributes<HTMLDivElement> & { accent?: string }) {
-  return <div className={cx('tu-scope tu-page', className)} style={{ ...(accent ? accentVars(accent) : {}), ...style } as CSSProperties} {...rest} />;
+/** The soft glow the glass sits on. `accent` recolours everything inside, with readable text worked out for you; `ink` picks the text on filled buttons. */
+export function GlassPage({ accent, ink, className, style, ...rest }: HTMLAttributes<HTMLDivElement> & { accent?: string; ink?: Ink }) {
+  return <div className={cx('tu-scope tu-page', className)} style={{ ...(accent ? accentVars(accent, ink) : {}), ...style } as CSSProperties} {...rest} />;
 }
 
 export function GlassCard({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {

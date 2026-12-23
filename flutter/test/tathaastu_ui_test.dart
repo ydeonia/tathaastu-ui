@@ -119,6 +119,24 @@ void main() {
     });
   }
 
+  test('a fixed ink moves the accent until that ink reads', () {
+    for (final dark in [false, true]) {
+      for (final accent in const [Color(0xFFFF6B35), Color(0xFFFACC15), Color(0xFF3B82F6)]) {
+        final c = TuTheme.forAccent(accent, dark: dark, ink: Colors.white);
+        expect(c.onPrimary, Colors.white);
+        expect(TuContrast.of(c.primary, Colors.white), greaterThanOrEqualTo(4.5));
+      }
+    }
+  });
+
+  testWidgets('a busy Follow ignores presses', (t) async {
+    var presses = 0;
+    await t.pumpWidget(app(TuFollowButton(on: true, busy: true, onToggle: () => presses++)));
+    await t.tap(find.text('Following'));
+    await t.pump();
+    expect(presses, 0);
+  });
+
   testWidgets('dark mode and an accent change the colours', (t) async {
     late TuColors dark, blue;
     await t.pumpWidget(app(Builder(builder: (c) {
