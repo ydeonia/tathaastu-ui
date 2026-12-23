@@ -57,11 +57,13 @@ export function palette(accent: string, theme: Theme, ink: Ink = 'auto'): Palett
   return { primary: readable(base, onPrimary), onPrimary, tonal, onTonal, link: readable(onTonal, SURFACE[theme]) }; // a link sits on plain and on tinted cards
 }
 
-/** CSS variables that recolour everything inside the element they are set on. Empty for something that is not a hex colour. */
+/** CSS variables that recolour everything inside the element they are set on: the glow is the accent itself, the rest are its readable shades. Empty for something that is not a hex colour. */
 export function accentVars(accent: string, ink: Ink = 'auto'): Record<string, string> {
-  const out: Record<string, string> = {};
+  const rgb = parseHex(accent);
+  if (!rgb) return {};
+  const out: Record<string, string> = { '--tu-acc-glow': toHex(rgb) };
   for (const [theme, prefix] of [['light', '--tu-acc-'], ['dark', '--tu-acc-d-']] as const) {
-    for (const [k, v] of Object.entries(palette(accent, theme, ink) ?? {})) out[prefix + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())] = v;
+    for (const [k, v] of Object.entries(palette(accent, theme, ink)!)) out[prefix + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())] = v;
   }
   return out;
 }

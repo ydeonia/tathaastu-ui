@@ -57,8 +57,8 @@
    No backdrop-filter: the glow behind a card is already smooth, a filter per card makes long lists heavy, and a filtered card
    traps any fixed pop-up opened from inside it. */
 .tu-page { border-radius: var(--tu-r-page); color: var(--tu-text); background:
-  radial-gradient(760px 560px at 92% 22%, color-mix(in srgb, var(--tu-primary) var(--tu-glow-a), transparent), transparent 72%),
-  radial-gradient(820px 620px at 4% 70%, color-mix(in srgb, var(--tu-primary) var(--tu-glow-b), transparent), transparent 72%), var(--tu-page); }
+  radial-gradient(760px 560px at 92% 22%, color-mix(in srgb, var(--tu-acc-glow, var(--tu-primary)) var(--tu-glow-a), transparent), transparent 72%),
+  radial-gradient(820px 620px at 4% 70%, color-mix(in srgb, var(--tu-acc-glow, var(--tu-primary)) var(--tu-glow-b), transparent), transparent 72%), var(--tu-page); }
 .tu-card { border-radius: var(--tu-r-card); border: 1px solid var(--tu-glass-edge); background: var(--tu-glass-card); color: var(--tu-text); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 32px -8px rgba(15, 23, 42, 0.12); }
 .dark .tu-card { box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45); }
 .tu-muted { color: var(--tu-muted); }
