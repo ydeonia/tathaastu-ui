@@ -13,6 +13,7 @@ Open `showcase/index.html` to see and press everything. It is one file and needs
 | Button: primary, secondary, outline, text, danger, on a photo | `Button` | `.tu-btn` | `TuButton` |
 | Round icon button | `IconButton` | `.tu-ibtn` | |
 | Follow, Save or Remind me, with the burst | `FollowButton` | `.tu-follow` | `TuFollowButton` |
+| The burst alone, around a button of your own | | | `TuPressBurst` |
 | Up to four actions in one row, never stretched | `ActionRow` | `.tu-actions` | `TuActionRow` |
 | Glowing page and glass card | `GlassPage`, `GlassCard` | `.tu-page`, `.tu-card` | `TuGlassPage`, `TuGlassCard` |
 | A card that is a link | `LinkCard` | `.tu-link` | `TuLinkCard` |

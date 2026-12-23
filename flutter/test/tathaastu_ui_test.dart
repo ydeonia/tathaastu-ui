@@ -134,6 +134,39 @@ void main() {
     expect(t.widget<TuButton>(find.byType(TuButton)).variant, TuButtonVariant.outline);
   });
 
+  testWidgets('a button of your own gets the party, only after a press that worked', (t) async {
+    var on = false;
+    final fresh = <bool>[];
+    late StateSetter set;
+    await t.pumpWidget(app(StatefulBuilder(builder: (context, setState) {
+      set = setState;
+      return TuPressBurst(
+        on: on,
+        radius: 12,
+        onPressed: () => setState(() => on = !on),
+        builder: (context, press, f) {
+          fresh.add(f);
+          return TextButton(onPressed: press, child: Text(on ? 'On' : 'Off'));
+        },
+      );
+    })));
+    set(() => on = true); // Loaded, not pressed: quiet.
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 60));
+    expect(fresh, isNot(contains(true)));
+    await t.tap(find.text('On')); // Off again: quiet too.
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 60));
+    expect(fresh, isNot(contains(true)));
+    await t.tap(find.text('Off'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 60));
+    expect(fresh.last, isTrue);
+    await t.pumpAndSettle();
+    expect(fresh.last, isFalse);
+    expect(find.text('On'), findsOneWidget);
+  });
+
   testWidgets('a busy Follow ignores presses', (t) async {
     var presses = 0;
     await t.pumpWidget(app(TuFollowButton(on: true, busy: true, onToggle: () => presses++)));

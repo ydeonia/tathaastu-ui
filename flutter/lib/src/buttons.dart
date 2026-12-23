@@ -122,7 +122,7 @@ class _TuButtonState extends State<TuButton> {
 
 /// A button that stays on: it springs back with a tick, a ripple, a burst and a light buzz. Switching off is quiet, and so are a
 /// button that loads already on and people who asked for less motion.
-class TuFollowButton extends StatefulWidget {
+class TuFollowButton extends StatelessWidget {
   const TuFollowButton({
     super.key,
     required this.on,
@@ -153,22 +153,66 @@ class TuFollowButton extends StatefulWidget {
   final bool busy;
 
   @override
-  State<TuFollowButton> createState() => _TuFollowButtonState();
+  Widget build(BuildContext context) {
+    return TuPressBurst(
+      on: on,
+      onPressed: onToggle,
+      builder: (context, press, fresh) => TuButton(
+        label: on ? onLabel : offLabel,
+        icon: on ? Icons.check_rounded : icon,
+        variant: on ? (fresh ? TuButtonVariant.primary : onVariant) : variant,
+        size: size,
+        selected: on,
+        onPressed: () {
+          if (busy) return;
+          HapticFeedback.lightImpact();
+          press!();
+        },
+      ),
+    );
+  }
 }
 
-class _TuFollowButtonState extends State<TuFollowButton> with SingleTickerProviderStateMixin {
+/// The party of [TuFollowButton] around a button of your own: when [on] turns true after a press, the button springs back with
+/// a ripple and a burst. The layout never moves.
+class TuPressBurst extends StatefulWidget {
+  const TuPressBurst({
+    super.key,
+    required this.on,
+    required this.onPressed,
+    required this.builder,
+    this.color,
+    this.radius = TuRadius.button,
+  });
+
+  final bool on;
+  final VoidCallback? onPressed;
+
+  /// Draws the button. Give it `press` (null when [onPressed] is null) as its press handler; `fresh` is true for the first half
+  /// of the party, when a filled look reads best.
+  final Widget Function(BuildContext context, VoidCallback? press, bool fresh) builder;
+
+  /// The ripple and the dots; the theme's accent by default.
+  final Color? color;
+
+  /// The corner radius of your button.
+  final double radius;
+
+  @override
+  State<TuPressBurst> createState() => _TuPressBurstState();
+}
+
+class _TuPressBurstState extends State<TuPressBurst> with SingleTickerProviderStateMixin {
   late final AnimationController _party = AnimationController(vsync: this, duration: TuMotion.burst);
   bool _pressed = false;
 
   void _press() {
-    if (widget.busy) return;
-    HapticFeedback.lightImpact();
     _pressed = !widget.on;
-    widget.onToggle();
+    widget.onPressed!();
   }
 
   @override
-  void didUpdateWidget(TuFollowButton old) {
+  void didUpdateWidget(TuPressBurst old) {
     super.didUpdateWidget(old);
     if (widget.on == old.on) return;
     if (widget.on && _pressed && !_lessMotion(context)) {
@@ -198,18 +242,10 @@ class _TuFollowButtonState extends State<TuFollowButton> with SingleTickerProvid
       builder: (context, _) {
         final running = _party.isAnimating;
         return CustomPaint(
-          foregroundPainter: running ? _Burst(_party.value, TuTheme.of(context).primary) : null,
+          foregroundPainter: running ? _Burst(_party.value, widget.color ?? TuTheme.of(context).primary, widget.radius) : null,
           child: Transform.scale(
             scale: running ? _pop.evaluate(_party) : 1,
-            child: TuButton(
-              label: widget.on ? widget.onLabel : widget.offLabel,
-              icon: widget.on ? Icons.check_rounded : widget.icon,
-              // Filled for the first half of the party, then it settles into the tint.
-              variant: widget.on ? (running && _party.value < 0.5 ? TuButtonVariant.primary : widget.onVariant) : widget.variant,
-              size: widget.size,
-              selected: widget.on,
-              onPressed: _press,
-            ),
+            child: widget.builder(context, widget.onPressed == null ? null : _press, running && _party.value < 0.5),
           ),
         );
       },
@@ -219,17 +255,18 @@ class _TuFollowButtonState extends State<TuFollowButton> with SingleTickerProvid
 
 /// A ripple, and 14 dots that leave the button's own edge.
 class _Burst extends CustomPainter {
-  const _Burst(this.t, this.color);
+  const _Burst(this.t, this.color, this.radius);
 
   final double t;
   final Color color;
+  final double radius;
 
   @override
   void paint(Canvas canvas, Size size) {
     final out = Curves.easeOutCubic.transform(t);
     final box = Offset.zero & size;
     canvas.drawRRect(
-      RRect.fromRectAndRadius(box.inflate(14 * out), Radius.circular(TuRadius.button + 14 * out)),
+      RRect.fromRectAndRadius(box.inflate(14 * out), Radius.circular(radius + 14 * out)),
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2
@@ -245,7 +282,7 @@ class _Burst extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Burst old) => old.t != t || old.color != color;
+  bool shouldRepaint(_Burst old) => old.t != t || old.color != color || old.radius != radius;
 }
 
 /// Up to four actions in one row, equal and never stretched. On a narrow screen the first gets its own line and the others,
