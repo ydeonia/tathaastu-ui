@@ -43,7 +43,7 @@ test('an accent that is not a hex colour changes nothing', () => {
 
 test('accents reach the styles: every variable that is written is read', () => {
   const vars = Object.keys(accentVars('#3b82f6'));
-  assert.equal(vars.length, 10);
+  assert.equal(vars.length, 11);
   for (const v of vars) assert.ok(css.includes(`var(${v},`), v);
 });
 
